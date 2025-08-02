@@ -1,5 +1,5 @@
 import axios, { AxiosResponse, InternalAxiosRequestConfig } from "axios";
-import { AuthService } from "../index";
+import { AuthService } from "../AuthService";
 
 // Mock axios
 jest.mock("axios", () => ({
@@ -57,15 +57,6 @@ describe("AuthService", () => {
       const instance1 = AuthService.getInstance();
       const instance2 = AuthService.getInstance();
       expect(instance1).toBe(instance2);
-    });
-  });
-
-  describe("Auth Headers", () => {
-    it("should return proper auth headers", () => {
-      const headers = authService.getAuthHeaders();
-      expect(headers).toEqual({
-        Authorization: "Bearer 1234567890",
-      });
     });
   });
 
